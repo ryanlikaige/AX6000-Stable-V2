@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# AX6000 Stable V1.3
+
+# 🔑 核心修改：彻底清空 root 管理员密码（登录时留空即可）
+passwd -d root
+
+# 开启核心系统服务
+/etc/init.d/dropbear enable
+/etc/init.d/uhttpd enable
+
+# 设置 Argon 主题为默认皮肤
+uci set luci.main.mediaurlbase='/luci-static/argon'
+uci commit luci
+
+exit 0
